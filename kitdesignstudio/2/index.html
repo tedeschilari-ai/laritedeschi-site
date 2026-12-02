@@ -53,6 +53,14 @@ fbq('init','874750447646279');fbq('track','PageView');fbq('track','ViewContent',
 <link rel="stylesheet" href="../../assets/css/depoimentos.css">
 <link rel="stylesheet" href="../../assets/css/kit-bonus.css">
 <link rel="stylesheet" href="../../assets/css/kit-enxuto.css?v=20261125">
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmzmyvs01v");
+</script>
 </head>
 <body data-curso="Kit Design Studio">
 
@@ -285,7 +293,7 @@ fbq('init','874750447646279');fbq('track','PageView');fbq('track','ViewContent',
       <div class="price">
         <span class="lbl">Kit Design Studio</span>
         <p class="de">de <s>R$473</s> por</p>
-        <p class="val"><small>R$</small><span class="conta" data-de="473" data-ate="47">47</span></p>
+        <p class="val"><small>R$</small><span>47</span></p>
         <p class="avista">à vista</p>
         <p class="parc">ou 11x de R$5,22 no cartão</p>
         <a class="btn pulsa" href="https://pay.kiwify.com.br/qAoZ63k">👉 Quero o Kit por R$47</a>
@@ -341,15 +349,6 @@ fbq('init','874750447646279');fbq('track','PageView');fbq('track','ViewContent',
   if(!('IntersectionObserver' in window)){c.classList.add('go');d.style.opacity=1;return}
   var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('go');d.style.opacity=1;io.disconnect()}},{threshold:.35});
   io.observe(c);
-})();
-/* preço: conta de R$473 até R$47 quando aparece */
-(function(){
-  var els=document.querySelectorAll('.conta');if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
-    var el=e.target,a=+el.dataset.de,b=+el.dataset.ate,t0=performance.now(),dur=1400;
-    (function f(now){var p=Math.min((now-t0)/dur,1),k=1-Math.pow(1-p,3);el.textContent=Math.round(a+(b-a)*k);if(p<1)requestAnimationFrame(f)})(t0);
-  })},{threshold:.6});
-  els.forEach(function(e){io.observe(e)});
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
