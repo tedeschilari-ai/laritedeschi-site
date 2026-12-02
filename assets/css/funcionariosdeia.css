@@ -31,9 +31,10 @@ img,video{max-width:100%}
 .micro{margin-top:14px;font-size:14.5px;color:var(--muted)}
 
 /* faixa do topo */
-.faixa-topo{position:sticky;top:0;z-index:40;display:flex;justify-content:center;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:12px 16px;background:var(--ink);color:#fff;text-align:center;line-height:1.25}
-.faixa-topo b{font-weight:600;font-size:17px;letter-spacing:-.02em;background:linear-gradient(100deg,#FEB273,#F2B0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.faixa-topo span{font-size:14.5px;color:rgba(255,255,255,.78)}
+.faixa-topo{position:sticky;top:0;z-index:40;display:flex;justify-content:center;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:12px 16px;background:#E0262B;color:#fff;text-align:center;line-height:1.25}
+.faixa-topo b{font-weight:600;font-size:17px;letter-spacing:-.02em;color:#fff}
+.faixa-topo s{font-weight:500;opacity:.8}
+.faixa-topo span{font-size:14.5px;color:rgba(255,255,255,.92)}
 
 /* topo */
 .topo{position:relative;isolation:isolate;overflow:hidden;padding:44px 0 96px;text-align:center}
@@ -384,3 +385,11 @@ img,video{max-width:100%}
   .sete{width:140px;height:140px;font-size:70px}.sete small{font-size:17px}
   .fim-pg{padding:70px 0 84px}
 }
+
+/* botões de compra: verdes e pulsando (pedido da Lari, 02/12) */
+.bt,.esc .bt,.lado.bom .bt,.preco .bt{background:linear-gradient(180deg,#5ED43A,#2FAE12);color:#fff;animation:pulsov 2.1s ease-out infinite}
+.bt:hover{background:linear-gradient(180deg,#6BE046,#33BC15)}
+@keyframes pulsov{0%{box-shadow:0 0 0 0 rgba(63,191,24,.55)}70%,100%{box-shadow:0 0 0 16px rgba(63,191,24,0)}}
+@media (prefers-reduced-motion:reduce){.bt{animation:none}}
+.preco .de{margin-top:18px;font-size:19px;color:rgba(23,21,20,.55)}
+.preco .de+.val{margin-top:0}
