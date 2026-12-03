@@ -45,7 +45,7 @@ img,video{max-width:100%}
   radial-gradient(40% 30% at 24% 96%,rgba(254,178,115,.6),transparent 70%),
   radial-gradient(60% 34% at 50% 108%,rgba(206,196,255,.7),transparent 70%),#FBF8F9}
 .topo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;z-index:-1;background:linear-gradient(transparent,#FBF8F9)}
-.topo .logo{width:250px;height:auto;margin:0 auto 40px}
+.topo .logo{width:280px;height:auto;margin:0 auto 40px}
 .topo h1{max-width:17.5em;margin:0 auto;font-size:clamp(32px,4.9vw,62px);line-height:1.05}
 .topo .sub{max-width:33em;margin:22px auto 30px;font-size:19px;color:var(--muted);text-wrap:balance}
 .topo .sub b{color:var(--txt);font-weight:600}
@@ -326,7 +326,7 @@ img,video{max-width:100%}
   .faixa-topo{padding:9px 12px;flex-direction:column;align-items:center;gap:0}
   .faixa-topo b{font-size:17px}.faixa-topo span{font-size:13px}
   .topo{padding:22px 0 60px}
-  .topo .logo{width:176px;margin-bottom:20px}
+  .topo .logo{width:200px;margin-bottom:20px}
   .topo h1{font-size:30px;line-height:1.08}
   .topo .sub{font-size:16.5px;margin:14px auto 20px;line-height:1.4}
   .bt{width:100%;padding:18px 18px;font-size:16.5px}
