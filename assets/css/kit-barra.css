@@ -1,0 +1,30 @@
+/* Kit · botão depois dos depoimentos + barra fixa de compra no celular */
+
+/* botão depois dos depoimentos */
+.depo-cta{display:flex;flex-direction:column;align-items:center;margin-top:36px}
+.depo-cta .btn{width:100%;max-width:420px;font-size:17px;padding:18px}
+.depo-cta .secure{color:var(--dim,#8a8a8a)}
+
+/* barra fixa: só no celular, aparece depois do topo e some perto dos outros botões de compra */
+.barra-compra{display:none}
+@media (max-width:768px){
+  .barra-compra{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;
+    padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--bg,#0b0b0f) 88%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.08);
+    transform:translateY(110%);visibility:hidden;
+    transition:transform .3s ease,visibility .3s
+  }
+  .barra-compra.on{transform:none;visibility:visible}
+  .barra-compra .btn{width:100%;padding:15px 20px;font-size:17px;border-radius:14px}
+  /* espaço para a barra não esconder o fim da página */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  /* WhatsApp sobe quando a barra está na tela */
+  .wa{transition:opacity .25s,visibility .25s,bottom .3s ease}
+  body.com-barra .wa{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){
+  .barra-compra,.wa{transition:none}
+}
