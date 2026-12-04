@@ -126,3 +126,38 @@
   document.getElementById('sim-envia').onclick=function(){parar();vai(cur<0?1:(cur+1)%cen.length)};
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&cur<0){vai(1)}},{threshold:.3});io.observe(sim);
 })();
+
+/* Demonstração do topo: escolha um pedido e veja a entrega */
+(function(){
+  var d=document.getElementById('demo'),t=document.getElementById('sim-t'),ic=document.getElementById('demo-ic');if(!d||!t||!ic)return;
+  var chat=document.getElementById('demo-chat'),out=document.getElementById('demo-out'),chips=document.getElementById('demo-chips');
+  var cen=[].slice.call(t.content.children),icos=[].slice.call(ic.content.children);
+  var vazio=out.innerHTML,run=0,auto=true,timer,cur=-1;
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){var e=document.createElement('div');e.textContent=s;return e.innerHTML}
+  function wait(ms,id){return new Promise(function(r,j){setTimeout(function(){id===run?r():j()},reduz?60:ms)})}
+  function add(html){var e=document.createElement('div');e.innerHTML=html;var el=e.firstChild;chat.appendChild(el);return el}
+  function tile(i){return '<span class="x-tile">'+icos[i].innerHTML+'</span>'}
+  function nome(i){return icos[i].getAttribute('data-n')}
+  cen.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.getAttribute('data-chip');b.addEventListener('click',function(){auto=false;clearTimeout(timer);vai(i)});chips.appendChild(b)});
+  var bs=[].slice.call(chips.children);
+  function vai(i){
+    var id=++run,c=cen[i];cur=i;
+    bs.forEach(function(b,n){b.classList.toggle('at',n===i)});
+    chat.innerHTML='';out.innerHTML=vazio;out.classList.remove('cheio');
+    var anexo=c.getAttribute('data-anexo');
+    add('<div class="m-eu"><span>'+esc(c.getAttribute('data-ped'))+'</span>'+(anexo?'<em>'+esc(anexo)+'</em>':'')+'</div>');
+    wait(700,id).then(function(){
+      if(i>0){add('<div class="m-ia">'+tile(0)+'<div><b>'+nome(0)+'</b><p>Passei pro '+esc(nome(i))+'.</p></div></div>');return wait(800,id)}
+    }).then(function(){
+      var m=add('<div class="m-ia acionado">'+tile(i)+'<div><b>'+esc(nome(i))+'</b><p><span class="dots"><i></i><i></i><i></i></span></p></div></div>');
+      return wait(1400,id).then(function(){
+        m.querySelector('p').textContent=c.getAttribute('data-txt');
+        out.innerHTML='<div class="x-ent"><small>Entrega · '+esc(nome(i))+'</small>'+c.innerHTML+'</div>';out.classList.add('cheio');
+        [].forEach.call(out.querySelectorAll('img'),function(im){im.loading='eager'});
+        if(auto)timer=setTimeout(function(){if(auto)vai((i+1)%cen.length)},5500);
+      });
+    }).catch(function(){});
+  }
+  vai(1);
+})();
