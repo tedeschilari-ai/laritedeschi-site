@@ -547,3 +547,8 @@ body.v3{background:var(--bg);font-family:"Inter",system-ui,-apple-system,"Segoe 
 .x-oferta .x-mock{margin-top:0}
 .x-oferta .x-preco{width:100%;max-width:520px}
 #recebe .x-tres{margin-top:34px}
+
+/* bônus: etiqueta à esquerda e ícone vazado */
+#bonus-cards .x-bn{position:static;order:-1;align-self:flex-start;margin-bottom:6px}
+#bonus-cards .func .ico{background:linear-gradient(#191617,#191617) padding-box,linear-gradient(135deg,#FEB273,#F2B0FF) border-box;border:1.5px solid transparent;color:#F7C3E6}
+#bonus-cards .func.on .ico{background:linear-gradient(#221C1F,#221C1F) padding-box,linear-gradient(135deg,#FEB273,#F2B0FF) border-box}
