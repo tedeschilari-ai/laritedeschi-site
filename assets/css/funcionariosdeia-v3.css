@@ -460,3 +460,37 @@ body.v3{background:var(--bg);font-family:"Inter",system-ui,-apple-system,"Segoe 
 .x-linha b{display:block;font-family:"Euclid",sans-serif;font-weight:500;font-size:19px;line-height:1.25;letter-spacing:-.02em;margin-top:2px;text-wrap:balance}
 .x-linha .fim i{background:#2FAE12;color:#fff;box-shadow:0 12px 22px -12px rgba(47,174,18,.7)}
 .x-linha .fim small{color:#2FAE12}
+
+/* ===== rodada 4 de 04/12 ===== */
+/* passos: apagados de verdade quando não estão na vez */
+.x-pilha article{opacity:.3;filter:grayscale(1) contrast(.9)}
+.x-pilha article *{transition:color .45s}
+.x-pilha article:not(.on) h3,.x-pilha article:not(.on) p,.x-pilha article:not(.on) b{color:rgba(23,21,20,.55)!important}
+.x-pilha article.on{opacity:1;filter:none}
+/* equipe no celular: parada no meio da tela, títulos à esquerda */
+.x-cf .func h3{align-self:stretch!important;text-align:left!important}
+@media (max-width:760px){.x-fixo2{top:max(58px,calc(50vh - 265px))}}
+@supports (height:1svh){@media (max-width:760px){.x-fixo2{top:max(58px,calc(50svh - 265px))}}}
+/* seções escuras: bônus e preço */
+.x-escuro{background:#0D0B0C;color:#fff;overflow:hidden;isolation:isolate;padding:92px 0!important;--card:#191617;--tint:#191617;--line:rgba(255,255,255,.1);--txt:#fff;--muted:rgba(255,255,255,.66);--gt:linear-gradient(100deg,#FEB273,#F2B0FF)}
+.x-escuro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 46% at 12% 8%,rgba(254,150,90,.34),transparent 70%),radial-gradient(40% 50% at 92% 30%,rgba(232,120,240,.3),transparent 70%),radial-gradient(46% 42% at 50% 108%,rgba(254,178,115,.22),transparent 70%)}
+.x-escuro h2{color:#fff}
+.x-escuro .x-pill{background:linear-gradient(100deg,#FEB273,#F2B0FF);color:#171514;box-shadow:none;font-weight:600}
+.x-escuro .func{background:rgba(26,22,24,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -34px rgba(240,140,240,.45)}
+.x-escuro .func h3{color:#fff}
+.x-escuro .func .ped{color:rgba(255,255,255,.5);border-top-color:rgba(255,255,255,.1)}
+.x-escuro .x-tres li{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#fff}
+.x-escuro .x-tres b{color:#171514}
+.x-escuro .x-preco{--card:#fff;--line:rgba(23,21,20,.09);--txt:#171514;--muted:rgba(23,21,20,.64);color:#171514;box-shadow:0 40px 90px -40px rgba(240,140,240,.5)}
+.x-escuro .x-cena{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+/* garantia: selo redondo como nas outras páginas */
+.x-guar{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:center;max-width:940px;margin:0 auto;padding:40px 44px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.x-selo7{width:220px;height:220px;filter:drop-shadow(0 24px 36px rgba(230,130,220,.4))}
+.x-selo7 svg{display:block;width:100%;height:100%;font-family:"Euclid",sans-serif}
+.x-selo7 .gira{transform-origin:120px 120px;animation:gira 30s linear infinite}
+.x-guar h2{text-align:left;margin:0;font-size:clamp(26px,3vw,38px);max-width:none}
+.x-guar p{margin:14px 0 0;color:var(--muted)}
+.x-guar .bt{margin-top:24px}
+@media (max-width:760px){.x-guar{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px;padding:30px 20px}.x-selo7{width:160px;height:160px}.x-guar h2{text-align:center}}
+@media (prefers-reduced-motion:reduce){.x-selo7 .gira{animation:none}}
+.x-escuro .x-cena .x-n{color:#171514;--muted:rgba(23,21,20,.64);--line:rgba(23,21,20,.09)}.x-escuro .x-ipad small{color:rgba(23,21,20,.6)}

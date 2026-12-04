@@ -196,11 +196,11 @@
 /* Equipe: carrossel em 3D */
 (function(){
   var cf=document.getElementById('cf');if(!cf)return;
-  var palco=cf.querySelector('.x-cf-palco'),cs=[].slice.call(palco.children),n=cs.length,at=0,auto=true,lbl=document.getElementById('cf-n');
+  var palco=cf.querySelector('.x-cf-palco'),cs=[].slice.call(palco.children),n=cs.length,at=0,auto=true,lbl=document.getElementById('cf-n'),mq=window.matchMedia('(max-width:760px)');
   function pos(){
     var w=palco.clientWidth,passo=w<560?Math.min(w*0.52,200):250;
     cs.forEach(function(c,k){
-      var dd=((k-at)%n+n)%n;if(dd>n/2)dd-=n;var a=Math.abs(dd);
+      var dd=k-at;if(!mq.matches){dd=((k-at)%n+n)%n;if(dd>n/2)dd-=n}var a=Math.abs(dd);
       c.style.transform='translate(-50%,0) translateX('+(dd*passo)+'px) translateZ('+(-a*140)+'px) rotateY('+(dd*-26)+'deg)';
       c.style.opacity=a>2?0:(a===0?1:(a===1?.75:.35));c.style.zIndex=10-a;c.style.pointerEvents=a>2?'none':'auto';
       c.classList.toggle('frente',a===0);c.setAttribute('aria-hidden',a===0?'false':'true');
@@ -208,7 +208,7 @@
     lbl.textContent=(at+1)+' de '+n;
   }
   function ir(k,user){at=((k%n)+n)%n;if(user)auto=false;pos()}
-  var tr=document.getElementById('trilho'),fx=tr&&tr.querySelector('.x-fixo2'),mq=window.matchMedia('(max-width:760px)'),tk=false;
+  var tr=document.getElementById('trilho'),fx=tr&&tr.querySelector('.x-fixo2'),tk=false;
   function rola(){tk=false;if(!mq.matches||!tr)return;var r=tr.getBoundingClientRect(),top=parseFloat(getComputedStyle(fx).top)||0,tot=r.height-fx.offsetHeight;if(tot<=0)return;var p=Math.max(0,Math.min(1,(top-r.top)/tot)),k=Math.min(n-1,Math.floor(p*n));if(k!==at){at=k;pos()}}
   window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(rola)}},{passive:true});
   cs.forEach(function(c,k){c.addEventListener('click',function(){if(!mq.matches&&k!==at)ir(k,true)})});
