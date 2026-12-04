@@ -1,0 +1,79 @@
+/* Kit Design Studio · ritmo entre as dobras (prévia de 03/12/2026)
+   Base preto e azul: preto no geral, azul-escuro nas dobras de apoio e azul vivo
+   nas duas dobras mais importantes (templates e oferta). As outras cores do Kit
+   ficam só nos destaques (botões, pastas, ícones). Usado por /kitdesignstudio/5/. */
+
+/* ---------- dobras em azul-escuro ---------- */
+.sec-navy{background:linear-gradient(180deg,#0d1a44,#0a1335);--card:#15234f;--card-2:#1c2d63;--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.18)}
+.sec-navy[data-blur]::before,.sec-navy[data-blur]::after,
+.sec-azul[data-blur]::before,.sec-azul[data-blur]::after{content:none!important}
+
+/* ---------- dobras em azul vivo ---------- */
+.sec-azul{background:linear-gradient(180deg,#2f76ff,#1f5fe8);color:#fff;border-radius:36px;--muted:rgba(255,255,255,.86);--dim:rgba(255,255,255,.7);--hl-azul:#fff;--hl-amarelo:#ffd24a;--hl-rosa:#fff}
+.sec-azul .head h2{color:#fff}
+.sec-azul .grad{color:var(--hl-amarelo)!important}
+@media (max-width:640px){.sec-azul{border-radius:28px}}
+
+/* ---------- templates: a dobra mais importante ---------- */
+#o-que-vem{padding-top:84px;padding-bottom:84px}
+#o-que-vem .head{margin-bottom:34px}
+#o-que-vem .mat{background:#fff;color:#0b0b0f;border:0;box-shadow:0 30px 50px -30px rgba(4,16,60,.75);cursor:zoom-in;text-align:left;font:inherit;padding:0;display:block;width:100%;-webkit-tap-highlight-color:transparent}
+#o-que-vem .mat .img{position:relative;aspect-ratio:4/3}
+#o-que-vem .mat .img img{object-position:var(--foco,50% 50%)}
+#o-que-vem .mat .cap b{color:#0b0b0f}
+#o-que-vem .mat .cap small{color:#4b5163!important}
+#o-que-vem .mat:hover{border-color:transparent}
+#o-que-vem .mat:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mat .lupa{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px 8px 10px;border-radius:999px;background:rgba(11,11,15,.82);color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mat .lupa svg{width:16px;height:16px;flex:none}
+.sec-azul .mat-dots i{background:rgba(255,255,255,.4)}
+.sec-azul .mat-dots i.on{background:#fff}
+.mat-cta{display:flex;flex-direction:column;align-items:center;margin-top:34px}
+.mat-cta .btn{width:100%;max-width:420px;font-size:17px;padding:18px}
+.mat-cta .secure{color:rgba(255,255,255,.85)}
+@media (max-width:640px){
+  #o-que-vem{padding-top:60px;padding-bottom:60px}
+  body #o-que-vem .matgrid{padding:4px 6vw 12px;gap:12px}
+  body #o-que-vem .matgrid .mat{flex:0 0 86vw}
+  #o-que-vem .mat-dots{margin-top:14px}
+  .mat-cta{margin-top:26px}
+}
+
+/* ---------- oferta em azul vivo, com a caixa preta e o preço em branco ---------- */
+.offer.sec-azul .bgglow{display:none}
+.offer.sec-azul .obox{background:#0b0b0f;border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -40px rgba(4,16,60,.9)}
+.offer.sec-azul .mas,.offer.sec-azul .linha-garantia{color:#fff}
+
+/* ---------- rodapé e fecho continuam no preto ---------- */
+
+/* =========================================================
+   Template em tela cheia: zoom com pinça ou dois toques, arrastar e passar para o lado
+   ========================================================= */
+.kz{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:#07080d;color:#fff;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.kz.on{display:flex}
+.kz-top{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.kz-top b{flex:1;min-width:0;font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kz-top span{flex:none;font-size:14px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.kz-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.kz-x svg{width:20px;height:20px}
+.kz-st{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab}
+.kz-st.pega{cursor:grabbing}
+.kz-st img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:50% 50%;will-change:transform;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);-webkit-user-drag:none;pointer-events:none;background:#fff}
+.kz-st img.suave{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.kz-dica{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13.5px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.kz-dica.some{opacity:0}
+.kz-dica svg{width:17px;height:17px}
+.kz-bot{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.08)}
+.kz-nav{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#2B70F8;color:#fff;display:grid;place-items:center;cursor:pointer}
+.kz-nav svg{width:20px;height:20px}
+.kz-tb{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;justify-content:safe center;padding:2px;touch-action:pan-x}
+.kz-tb::-webkit-scrollbar{display:none}
+.kz-tb button{flex:none;height:46px;aspect-ratio:var(--ar,1.41);padding:0;border-radius:6px;border:2px solid transparent;background:#fff center/cover no-repeat;opacity:.5;cursor:pointer}
+.kz-tb button.on{opacity:1;border-color:#4a84ff}
+html.kz-aberto,html.kz-aberto body{overflow:hidden!important}
+html.kz-aberto .wa,html.kz-aberto .faixa-topo{visibility:hidden}
+
+/* botão depois dos depoimentos (mesmo estilo que estava no kit-barra.css, sem a barra fixa) */
+.depo-cta{display:flex;flex-direction:column;align-items:center;margin-top:36px}
+.depo-cta .btn{width:100%;max-width:420px;font-size:17px;padding:18px}
+.depo-cta .secure{color:var(--dim,#8a8a8a)}
