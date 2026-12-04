@@ -494,3 +494,38 @@ body.v3{background:var(--bg);font-family:"Inter",system-ui,-apple-system,"Segoe 
 @media (max-width:760px){.x-guar{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px;padding:30px 20px}.x-selo7{width:160px;height:160px}.x-guar h2{text-align:center}}
 @media (prefers-reduced-motion:reduce){.x-selo7 .gira{animation:none}}
 .x-escuro .x-cena .x-n{color:#171514;--muted:rgba(23,21,20,.64);--line:rgba(23,21,20,.09)}.x-escuro .x-ipad small{color:rgba(23,21,20,.6)}
+
+/* ===== rodada 5 de 04/12 ===== */
+.x-n .x-tile{display:grid!important;place-items:center}
+.x-tile svg{display:block}
+.x-retrato figcaption{width:fit-content;margin:-26px 0 0 30px;padding:9px 16px;border-radius:13px;gap:0}
+.x-retrato figcaption b{font-size:15.5px}
+.x-retrato figcaption span{font-size:12px}
+@media (max-width:900px){.x-linha{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}}
+/* gráfico sozinho, com a curva desenhando */
+.x-so-graf{padding:28px;gap:14px}
+.x-so-graf svg{display:block;width:100%;height:170px}
+.x-so-graf .eixo{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(23,21,20,.5)}
+.x-so-graf small{font-size:11.5px;color:rgba(23,21,20,.45)}
+.x-so-graf .curva{stroke-dasharray:1;stroke-dashoffset:1}
+.x-so-graf .area{opacity:0}
+.x-so-graf.vai .curva{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .2s;stroke-dashoffset:0}
+.x-so-graf.vai .area{transition:opacity 1s ease 1.2s;opacity:1}
+@media (prefers-reduced-motion:reduce){.x-so-graf .curva{stroke-dashoffset:0}.x-so-graf .area{opacity:1}}
+/* escuro mais suave */
+.x-escuro::before{background:radial-gradient(60% 55% at 10% 0%,rgba(254,150,90,.13),transparent 72%),radial-gradient(60% 60% at 95% 35%,rgba(232,120,240,.12),transparent 72%),radial-gradient(70% 50% at 50% 110%,rgba(254,178,115,.08),transparent 72%)}
+/* bônus: destaque que passa */
+.x-escuro .apoio{color:rgba(255,255,255,.66);max-width:34em}
+#bonus-cards .func{padding:30px 28px;transition:box-shadow .5s,opacity .5s,transform .5s,background .5s;opacity:.5;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+#bonus-cards .func h3{font-size:22px}
+#bonus-cards .func p{font-size:15.5px}
+#bonus-cards .func.on{opacity:1;transform:translateY(-4px);background:rgba(34,28,31,.92);box-shadow:0 0 0 1.5px #F2B0FF,0 0 0 6px rgba(242,176,255,.12),0 0 60px -6px rgba(242,150,245,.55),0 0 90px -20px rgba(254,178,115,.5)}
+/* preço todo no preto + garantia junto */
+.x-escuro .x-cena{background:#151213;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.x-escuro .x-cena::after{background:radial-gradient(60% 60% at 30% 30%,rgba(254,178,115,.2),transparent 70%),radial-gradient(60% 60% at 80% 80%,rgba(242,176,255,.2),transparent 70%);mix-blend-mode:normal;opacity:1}
+.x-escuro .x-preco{--card:#151213;--line:rgba(255,255,255,.1);--txt:#fff;--muted:rgba(255,255,255,.66);background:#151213;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.x-escuro .x-itens .bn{background:rgba(254,178,115,.1);box-shadow:inset 0 0 0 1px rgba(254,178,115,.45)}
+.x-escuro .x-preco .cp{color:rgba(255,255,255,.45)}
+.x-escuro .x-val,.x-escuro .x-val small{color:#4BD42A!important;-webkit-text-fill-color:#4BD42A!important}
+.x-escuro .x-guar{margin-top:16px;max-width:none;background:#151213;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.x-escuro .x-guar h2{color:#fff}

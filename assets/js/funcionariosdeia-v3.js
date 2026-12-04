@@ -220,3 +220,18 @@
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(auto&&vis&&!document.hidden&&!mq.matches)ir(at+1)},2800);
   window.addEventListener('resize',pos);pos();rola();
 })();
+
+/* Gráfico: a curva desce quando aparece */
+(function(){var g=document.getElementById('graf');if(!g||!('IntersectionObserver' in window)){if(g)g.classList.add('vai');return}
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){g.classList.add('vai');o.disconnect()}},{threshold:.55}).observe(g)})();
+
+/* Bônus: destaque passa de um para o outro com a rolagem */
+(function(){
+  var box=document.getElementById('bonus-cards');if(!box)return;var cs=[].slice.call(box.children),tk=false,mq=window.matchMedia('(max-width:900px)');
+  function upd(){tk=false;var vh=window.innerHeight,best=0;
+    if(mq.matches){var bd=1e9;cs.forEach(function(c,k){var r=c.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.5);if(d<bd){bd=d;best=k}})}
+    else{var r=box.getBoundingClientRect(),p=(vh*.85-r.top)/(vh*.7);best=Math.max(0,Math.min(cs.length-1,Math.floor(p*cs.length)))}
+    cs.forEach(function(c,k){c.classList.toggle('on',k===best)});
+  }
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});window.addEventListener('resize',upd);upd();
+})();
