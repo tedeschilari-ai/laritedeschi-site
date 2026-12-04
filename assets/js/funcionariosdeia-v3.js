@@ -207,16 +207,16 @@
     });
     lbl.textContent=(at+1)+' de '+n;
   }
-  function ir(k,user){at=((k%n)+n)%n;if(user)auto=false;pos()}
+  function ir(k,user){at=mq.matches?Math.max(0,Math.min(n-1,k)):((k%n)+n)%n;if(user)auto=false;pos()}
   var tr=document.getElementById('trilho'),fx=tr&&tr.querySelector('.x-fixo2'),tk=false;
-  function rola(){tk=false;if(!mq.matches||!tr)return;var r=tr.getBoundingClientRect(),top=parseFloat(getComputedStyle(fx).top)||0,tot=r.height-fx.offsetHeight;if(tot<=0)return;var p=Math.max(0,Math.min(1,(top-r.top)/tot)),k=Math.min(n-1,Math.floor(p*n));if(k!==at){at=k;pos()}}
+  function rola(){tk=false;return;var r=tr.getBoundingClientRect(),top=parseFloat(getComputedStyle(fx).top)||0,tot=r.height-fx.offsetHeight;if(tot<=0)return;var p=Math.max(0,Math.min(1,(top-r.top)/tot)),k=Math.min(n-1,Math.floor(p*n));if(k!==at){at=k;pos()}}
   window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(rola)}},{passive:true});
-  cs.forEach(function(c,k){c.addEventListener('click',function(){if(!mq.matches&&k!==at)ir(k,true)})});
+  cs.forEach(function(c,k){c.addEventListener('click',function(){if(k!==at)ir(k,true)})});
   document.getElementById('cf-ant').addEventListener('click',function(){ir(at-1,true)});
   document.getElementById('cf-prox').addEventListener('click',function(){ir(at+1,true)});
   var x0=null;palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  palco.addEventListener('touchend',function(e){if(x0===null||mq.matches){x0=null;return}var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)ir(at+(dx<0?1:-1),true)},{passive:true});
-  var vis=false;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(cf);
+  palco.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)ir(at+(dx<0?1:-1),true)},{passive:true});
+  var vis=false,dica=false;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&mq.matches&&!dica){dica=true;setTimeout(function(){if(auto&&at===0)ir(1)},900)}},{threshold:.6}).observe(cf);
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(auto&&vis&&!document.hidden&&!mq.matches)ir(at+1)},2800);
   window.addEventListener('resize',pos);pos();rola();
 })();
