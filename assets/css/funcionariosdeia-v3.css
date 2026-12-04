@@ -415,3 +415,48 @@ body.v3{background:var(--bg);font-family:"Inter",system-ui,-apple-system,"Segoe 
 @media (max-width:480px){.x-provas{font-size:11.5px;gap:8px;justify-content:center}}
 .x-cf .func h3,.x-cf .func p{text-align:left}
 @media (max-width:380px){.x-provas{font-size:10.5px;gap:6px}.x-provas li{gap:3px}}
+
+/* ===== rodada 3 de 04/12 ===== */
+.s-dia{list-style:none;display:grid;gap:6px;margin:0;padding:0;font-size:14px}
+.s-dia li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:#fff}
+.s-dia li span{flex:1;min-width:0}
+.s-dia li b{flex:none;width:30px;font-weight:600}
+.s-dia .ok{width:16px;height:16px;margin:0 7px}
+.s-dia .f span{color:rgba(23,21,20,.5);text-decoration:line-through}
+.s-dia em{font-style:normal;font-size:11.5px;font-weight:600;color:#1c6b33;background:#DDF3E1;padding:3px 9px;border-radius:99px}
+.x-ent .s-vid{width:150px;margin-top:0}
+.x-ent .s-vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+/* equipe: no celular passa com a rolagem */
+#equipe{overflow:visible!important}
+@media (max-width:760px){
+  .x-trilho{height:calc(560px + 8 * 38vh)}
+  .x-fixo2{position:sticky;top:64px;overflow-x:clip;margin:0 -24px;padding:0 24px}
+  .x-fixo2 h2{font-size:25px}
+  .x-fixo2 .apoio{font-size:15px;margin-top:10px}
+  .x-fixo2 .x-cf{margin-top:22px}
+  .x-cf-nav button{display:none}
+  .x-cf .func{cursor:default}
+}
+@media (min-width:761px){#equipe .x-cf{overflow-x:clip;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-bottom:8px}}
+/* Lari */
+.x-retrato{position:relative;margin:0;max-width:400px;justify-self:center;padding:18px 18px 0}
+.x-retrato .fundo{position:absolute;inset:0 0 70px 0;border-radius:32px;background:radial-gradient(80% 90% at 0% 0%,#FFE2CB,transparent 60%),var(--grad);transform:rotate(-3deg)}
+.x-retrato img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -30px rgba(120,50,90,.6)}
+.x-retrato figcaption{position:relative;display:grid;gap:2px;margin:-34px 18px 0;padding:14px 18px;border-radius:16px;background:#171514;color:#fff}
+.x-retrato figcaption b{font-family:"Euclid",sans-serif;font-weight:500;font-size:19px}
+.x-retrato figcaption span{font-size:13px;color:rgba(255,255,255,.7)}
+.x-retrato .x-n{position:absolute;animation:x-boia 5s ease-in-out infinite;padding:9px 14px 9px 9px;gap:10px}
+.x-retrato .r1{right:-34px;top:60px}
+.x-retrato .r2{left:-40px;top:54%;animation-delay:-2.5s}
+@media (max-width:1100px){.x-retrato .r1{right:-8px}.x-retrato .r2{left:-8px}}
+@media (max-width:520px){.x-retrato{max-width:320px}.x-retrato .x-n b{font-size:12.5px}.x-retrato .x-n small{font-size:10.5px}.x-retrato .x-tile{width:28px;height:28px}.x-retrato .r1{right:-14px;top:36px}.x-retrato .r2{left:-14px}}
+.x-linha{list-style:none;display:grid;gap:0;margin:26px 0 0;padding:0}
+.x-linha li{position:relative;display:flex;gap:16px;align-items:flex-start;padding-bottom:26px;text-align:left}
+.x-linha li:last-child{padding-bottom:0}
+.x-linha li:not(:last-child)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:linear-gradient(#F4BDFA,#FEC79B)}
+.x-linha i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 22px -14px rgba(120,50,90,.5)}
+.x-linha i svg{width:22px;height:22px}
+.x-linha small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#C45BD3;margin-top:3px}
+.x-linha b{display:block;font-family:"Euclid",sans-serif;font-weight:500;font-size:19px;line-height:1.25;letter-spacing:-.02em;margin-top:2px;text-wrap:balance}
+.x-linha .fim i{background:#2FAE12;color:#fff;box-shadow:0 12px 22px -12px rgba(47,174,18,.7)}
+.x-linha .fim small{color:#2FAE12}
