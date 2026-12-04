@@ -235,3 +235,20 @@
   }
   window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});window.addEventListener('resize',upd);upd();
 })();
+
+/* Títulos equilibrados: ajusta a quebra pra não sobrar uma ou duas palavras na última linha (funciona também no Safari) */
+(function(){
+  var sel='.v3 h1,.v3 h2,.v3 .x-fecho,.v3 .apoio,.v3 .x-sub,.v3 .x-painel p';
+  function eq(el){
+    el.style.maxWidth='';var cs=getComputedStyle(el);if(cs.display==='none')return;
+    var h=el.offsetHeight,max=el.offsetWidth,lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.2;
+    if(!h||h<lh*1.6)return;
+    var lo=max*0.5,hi=max;
+    for(var i=0;i<12;i++){var mid=(lo+hi)/2;el.style.maxWidth=mid+'px';if(el.offsetHeight>h)lo=mid;else hi=mid}
+    el.style.maxWidth=Math.ceil(hi+1)+'px';
+  }
+  function todos(){[].forEach.call(document.querySelectorAll(sel),eq)}
+  var t;function depois(){clearTimeout(t);t=setTimeout(todos,150)}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(todos);
+  window.addEventListener('load',todos);window.addEventListener('resize',depois);todos();
+})();

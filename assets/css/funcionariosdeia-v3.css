@@ -554,3 +554,4 @@ body.v3{background:var(--bg);font-family:"Inter",system-ui,-apple-system,"Segoe 
 #bonus-cards .func.on .ico{background:linear-gradient(#221C1F,#221C1F) padding-box,linear-gradient(135deg,#FEB273,#F2B0FF) border-box}
 /* luz suave atrás do mockup do preço */
 .x-oferta .x-mock{background:radial-gradient(46% 52% at 38% 52%,rgba(254,170,110,.26),transparent 72%),radial-gradient(46% 52% at 64% 50%,rgba(240,150,245,.24),transparent 72%)}
+.v3 h1,.v3 h2,.v3 .x-fecho,.v3 .apoio,.v3 .x-sub{text-wrap:wrap}.v3 .x-fecho,.v3 .apoio,.v3 .x-sub{margin-left:auto;margin-right:auto}
