@@ -2,7 +2,7 @@
    Pinça ou dois toques dão zoom, arrastar move, passar para o lado troca de página.
    As páginas ficam em data-pags="pasta/arquivo-1.webp|..." de cada .mat. */
 (function(){
-  var mats=[].slice.call(document.querySelectorAll('#o-que-vem .mat[data-pags]'));if(!mats.length)return;
+  var mats=[].slice.call(document.querySelectorAll('[data-pags]'));if(!mats.length)return;
   var lista=[];
   mats.forEach(function(m,mi){
     var nome=m.getAttribute('data-nome')||'';
@@ -34,7 +34,7 @@
   function zera(suave){s=1;tx=0;ty=0;aplica(suave)}
   function miniaturas(mi){
     if(mi===miAtual)return;miAtual=mi;tb.innerHTML='';
-    lista.forEach(function(x,i){if(x.mi!==mi)return;var b=document.createElement('button');b.type='button';b.style.backgroundImage='url("'+x.src+'")';b.setAttribute('aria-label','Página '+(x.pi+1));b.dataset.i=i;if(/contrato|scripts|briefing/.test(x.src))b.style.setProperty('--ar','.71');tb.appendChild(b)});
+    lista.forEach(function(x,i){if(x.mi!==mi)return;var b=document.createElement('button');b.type='button';b.style.backgroundImage='url("'+x.src+'")';b.setAttribute('aria-label','Página '+(x.pi+1));b.dataset.i=i;if(/paginas\/(contrato|scripts|briefing)/.test(x.src))b.style.setProperty('--ar','.71');tb.appendChild(b)});
   }
   function mostra(i){
     at=(i+lista.length)%lista.length;var x=lista[at];
@@ -109,4 +109,4 @@
   st.addEventListener('pointerup',solta);st.addEventListener('pointercancel',solta);
 })();
 /* teclado: Enter ou espaço num card também abre */
-document.addEventListener('keydown',function(e){var m=e.target&&e.target.closest&&e.target.closest('#o-que-vem .mat[data-pags]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.click()}});
+document.addEventListener('keydown',function(e){var m=e.target&&e.target.closest&&e.target.closest('[data-pags]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.click()}});
