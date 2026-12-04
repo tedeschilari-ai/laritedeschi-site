@@ -143,6 +143,8 @@
   var DOTS='<span class="dots"><i></i><i></i><i></i></span>';
   cen.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.getAttribute('data-chip');b.addEventListener('click',function(){vai(i)});chips.appendChild(b)});
   var bs=[].slice.call(chips.children);
+  /* o topo já chega com um pedido pronto no HTML (imagens sem esperar o script); o chip dele fica marcado */
+  var ini=chat.getAttribute('data-ini');if(ini!==null&&bs[+ini]){cur=+ini;bs[cur].classList.add('at');fim()}
   function vai(i){
     var id=++run,c=cen[i],ped=c.getAttribute('data-ped'),anexo=c.getAttribute('data-anexo'),k=0;cur=i;
     bs.forEach(function(b,n){b.classList.toggle('at',n===i)});
@@ -251,4 +253,34 @@
   var t;function depois(){clearTimeout(t);t=setTimeout(todos,150)}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(todos);
   window.addEventListener('load',todos);window.addEventListener('resize',depois);todos();
+})();
+
+/* Barra fixa de compra (celular): aparece depois da primeira tela e some quando outro botão de compra está na tela */
+(function(){
+  var bar=document.getElementById('barra-compra');if(!bar||!('IntersectionObserver' in window))return;
+  var alvos=[document.getElementById('topo')].concat([].slice.call(document.querySelectorAll('.bt')).filter(function(b){return !bar.contains(b)})).filter(Boolean);
+  var vis=new Set();
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});
+    var on=vis.size===0;bar.classList.toggle('on',on);document.body.classList.toggle('com-barra',on);
+  },{threshold:0});
+  alvos.forEach(function(a){io.observe(a)});
+})();
+
+/* VSL (variação /v): tenta carregar o vídeo; enquanto o arquivo não existe, fica o espaço reservado.
+   Começa no mudo; o botão (ou um toque no vídeo) liga o som e volta pro início. */
+(function(){
+  var box=document.getElementById('vsl');if(!box)return;
+  var src=box.getAttribute('data-src'),poster=box.getAttribute('data-poster');if(!src)return;
+  var v=document.createElement('video');
+  v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';
+  if(poster)v.poster=poster;
+  v.addEventListener('loadeddata',function(){box.classList.add('tem-video')});
+  v.addEventListener('error',function(){if(v.parentNode)v.parentNode.removeChild(v)});
+  v.src=src;box.insertBefore(v,box.firstChild);
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  var b=box.querySelector('.vsl-som'),ligado=false;
+  function liga(){if(ligado)return;ligado=true;v.muted=false;v.volume=1;try{v.currentTime=0}catch(e){}var q=v.play();if(q&&q.catch)q.catch(function(){});v.controls=true;if(b)b.classList.add('off')}
+  if(b)b.addEventListener('click',liga);
+  v.addEventListener('click',function(e){if(!ligado){e.preventDefault();liga()}});
 })();
