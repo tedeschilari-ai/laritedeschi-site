@@ -1,0 +1,99 @@
+/* Equipe de IA · ajustes de 04/12/2026 (sem âncora de preço, Claude Pro, "É pra você?",
+   barra fixa de compra no celular, animações mais leves no celular) e VSL da variação /v */
+
+/* ---------- selos do topo: 4 numa linha no computador, 2 + 2 no celular ---------- */
+@media (max-width:600px){
+  .x-provas{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:9px 20px;font-size:13px;white-space:nowrap}
+  .x-provas li{gap:6px}
+  .x-provas .ok{width:15px;height:15px}
+}
+@media (max-width:360px){.x-provas{gap:8px 12px;font-size:12px}}
+
+/* ---------- conta: total sem riscado + Claude Pro em linha secundária ---------- */
+.v3 .tt{flex-wrap:wrap;gap:6px 14px}
+.v3 .tt>small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.v3 .tt>span{white-space:nowrap}
+.v3 .tt>span small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:2px}
+.v3 .lado.bom span{margin-bottom:6px}
+.x-cpro{display:block;margin:0 0 24px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+@media (max-width:420px){.v3 .tt{flex-direction:column;align-items:flex-start}}
+
+/* ---------- preço ---------- */
+.x-preco .pu-ac{margin-top:2px}
+
+/* ---------- aula: título mais longo ---------- */
+#recebe h2.x-curso{max-width:20em;font-size:clamp(26px,3.2vw,40px)}
+
+/* ---------- "Isso aqui é pra você?" ---------- */
+#pravoce h2{text-align:center;margin:0 auto}
+.x-pv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:960px;margin:40px auto 0}
+.x-pv-col{padding:30px 32px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.x-pv-col.x-pv-sim{box-shadow:0 0 0 2px #2FAE12}
+.x-pv-col h3{font-family:"Euclid",system-ui,sans-serif;font-size:22px;line-height:1.2;margin:0 0 18px}
+.x-pv-col ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.x-pv-col li{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45;text-wrap:pretty}
+.x-pv-col li:first-child{border-top:0;padding-top:0}
+.x-pv-col li:last-child{padding-bottom:0}
+.x-pv-col .ok,.x-pv-col .x-no{flex:none;width:18px;height:18px;margin-top:2px}
+.x-pv-col.x-pv-nao li{color:var(--muted)}
+@media (max-width:760px){
+  .x-pv{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:30px}
+  .x-pv-col{padding:24px 20px}
+  .x-pv-col h3{font-size:20px;margin-bottom:14px}
+  .x-pv-col li{font-size:15.5px}
+}
+
+/* ---------- barra fixa de compra (celular): aparece depois do topo e some perto dos outros botões ---------- */
+.barra-compra{display:none}
+@media (max-width:768px){
+  .barra-compra{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;
+    padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:none;pointer-events:none; /* 05/12: só o botão, sem a caixa branca atrás */
+    transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility .3s
+  }
+  .barra-compra.on{transform:none;visibility:visible}
+  .barra-compra .bt{width:100%;padding:15px 20px;font-size:17px;animation:none;pointer-events:auto;box-shadow:0 12px 28px -10px rgba(23,21,20,.45)}
+  body.v3{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- celular: animações mais leves (sem desfoque na entrada e sem enfeites girando/boiando) ---------- */
+@media (max-width:760px){
+  .js .rv{filter:none;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .js .rv.in{transform:none}
+  .x-orbita .x-n,.x-retrato .x-n,.c-centro .anel,.x-selo7 .gira,.v3 .lado.bom strong,.x-val{animation:none!important}
+  .x-escuro .func{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1a1618}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){.barra-compra{transition:none}}
+
+/* =========================================================
+   Variação /v: VSL no topo (vídeo 9:16, hospedado no site)
+   ========================================================= */
+.x-vsl{position:relative;width:min(340px,100%);aspect-ratio:9/16;margin:26px auto 0;border-radius:14px;overflow:hidden;background:#171514;box-shadow:0 0 0 5px #fff,0 40px 80px -34px rgba(240,140,240,.55)}
+.x-vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#171514}
+.x-vsl .vsl-espera{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;color:rgba(255,255,255,.7);font-size:14px;background:radial-gradient(70% 50% at 20% 10%,rgba(254,178,115,.28),transparent 70%),radial-gradient(70% 50% at 85% 90%,rgba(242,176,255,.28),transparent 70%),#171514}
+.x-vsl .vsl-espera svg{width:58px;height:58px}
+.x-vsl.tem-video .vsl-espera{display:none}
+.x-vsl .vsl-som{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:none;align-items:center;gap:10px;border:0;border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.95);color:#171514;font:600 14.5px/1 "Inter",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.x-vsl.tem-video .vsl-som{display:inline-flex}
+.x-vsl .vsl-som .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2FAE12;color:#fff;animation:vslPulso 1.6s ease-in-out infinite}
+.x-vsl .vsl-som .ic svg{width:16px;height:16px}
+.x-vsl .vsl-som.off{display:none!important}
+@keyframes vslPulso{0%,100%{box-shadow:0 0 0 0 rgba(47,174,18,.5)}50%{box-shadow:0 0 0 8px rgba(47,174,18,0)}}
+.x-topo.com-vsl .bt{margin-top:26px}
+@media (max-width:760px){
+  /* celular: título, vídeo e botão cabem na primeira tela */
+  .x-topo.com-vsl{padding-top:22px}
+  .x-topo.com-vsl .x-logo{width:104px;margin-bottom:16px}
+  .x-topo.com-vsl h1{font-size:26px}
+  .x-vsl{width:min(232px,64%);margin-top:16px;border-radius:20px;box-shadow:0 0 0 5px #fff,0 30px 60px -30px rgba(240,140,240,.55)}
+  .x-topo.com-vsl .bt{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){.x-vsl .vsl-som .ic{animation:none}}
+
+/* 05/12 (Lari): no celular o vídeo ocupa quase toda a largura, a 30px das bordas da tela */
+@media (max-width:760px){
+  .x-vsl{width:calc(100vw - 60px);max-width:none;margin-left:calc(50% - 50vw + 30px);margin-right:0}
+}
+/* chat "Simule um pedido" também na variação /v, abaixo dos selos */
+.com-vsl .x-demo{margin-top:34px}
