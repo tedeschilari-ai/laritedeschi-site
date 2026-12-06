@@ -273,7 +273,7 @@
   var box=document.getElementById('vsl');if(!box)return;
   var src=box.getAttribute('data-src'),poster=box.getAttribute('data-poster');if(!src)return;
   var v=document.createElement('video');
-  v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='metadata';
+  v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';
   if(poster)v.poster=poster;
   v.addEventListener('loadeddata',function(){box.classList.add('tem-video')});
   v.addEventListener('error',function(){if(v.parentNode)v.parentNode.removeChild(v)});
