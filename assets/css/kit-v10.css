@@ -378,3 +378,33 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 .conversa .arq .ic{opacity:.6}
 .bn .im:has(.conversa){aspect-ratio:auto;overflow:visible;padding-bottom:4px}
 @media (min-width:800px){.bn .im:has(.conversa){height:auto;padding:34px}}
+
+/* ===== ajustes de 07/12 (v11) ===== */
+/* mockup do preço: mais documentos reais dos lados do computador */
+.vem .mock{position:relative;max-width:none;margin:6px auto 26px;padding:9% 0 2%}
+.vem .mock .c{position:relative;z-index:2;width:62%;margin:0 auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.vem .mock .d{position:absolute;z-index:1;height:auto;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 26px -12px rgba(0,0,0,.8)}
+.vem .mock .e1{left:0;top:4%;width:36%;rotate:-7deg}
+.vem .mock .e2{left:3%;top:34%;width:19%;rotate:-11deg}
+.vem .mock .e3{left:11%;bottom:0;width:30%;rotate:5deg;z-index:3}
+.vem .mock .r1{right:0;top:2%;width:36%;rotate:7deg}
+.vem .mock .r2{right:4%;top:32%;width:19%;rotate:10deg}
+.vem .mock .r3{right:17%;bottom:-2%;width:17%;rotate:-6deg;z-index:3}
+/* compilado: bônus com etiqueta verde no lugar do preço */
+.anc li .tb{flex:none;font-style:normal;padding:3px 10px;border-radius:99px;background:var(--verde);color:#0b0b0f;font-size:12px;font-weight:600;letter-spacing:.02em}
+/* depoimentos empilhados, sem rolagem para o lado */
+.depos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow:visible;scroll-snap-type:none;margin:34px auto 0;padding:0;max-width:440px;cursor:auto}
+.print{flex:none}
+.js .print.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.js .print.rv.in{opacity:1;transform:none;filter:none}
+@media (min-width:900px){.depos{display:block;columns:3;column-gap:18px;max-width:1040px;margin:48px auto 0;padding:0}.print{break-inside:avoid;margin:0 0 18px}}
+/* 3 passos: destaque fixo, sem acender e apagar */
+.js #como-funciona.escuro .pilha article,.js #como-funciona.escuro .pilha article.on{opacity:1;filter:none;background:rgba(27,26,30,.86);box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+#como-funciona.escuro .num{background:var(--c,#fff);color:#0b0b0f}
+#como-funciona.escuro .num[style*="azul"]{color:#fff}
+.pilha article .etp li i{background:var(--compra-2);box-shadow:none;color:#fff}
+/* bônus: todos os cards com o mesmo destaque, sem acender um por vez */
+.bn,.bn.on{transform:none;background:#fff;color:#171514;box-shadow:0 0 0 6px rgba(255,255,255,.2),0 34px 70px -34px rgba(5,20,70,.75)}
+.bn .tx p,.bn.on .tx p{color:rgba(23,21,20,.66)}
+.bn .tag,.bn.on .tag{background:var(--azul);color:#fff;animation:none}
+@media (prefers-reduced-motion:reduce){.js .print.rv{opacity:1;transform:none;filter:none;transition:none}}
