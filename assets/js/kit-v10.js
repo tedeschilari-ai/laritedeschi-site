@@ -5,10 +5,13 @@
   d.documentElement.classList.add('js');
   function todos(s,r){return [].slice.call((r||d).querySelectorAll(s))}
 
-  /* entrada suave dos blocos */
+  /* entrada dos blocos ao rolar, igual à das outras páginas (escola.js): um depois do outro, 70 ms de diferença */
   var rv=todos('.rv');
   if(!temIO||calmo){rv.forEach(function(e){e.classList.add('in')})}
-  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});rv.forEach(function(e){io.observe(e)})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){
+    var ir=[].slice.call(e.target.parentElement.children).filter(function(x){return x.classList.contains('rv')});
+    if(!e.target.classList.contains('print'))e.target.style.transitionDelay=Math.min(ir.indexOf(e.target),6)*70+'ms';
+    e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});rv.forEach(function(e){io.observe(e)})}
 
   /* ---------- pastas ---------- */
   var fx=d.querySelector('.fx');
@@ -30,18 +33,18 @@
     setas.forEach(function(s){s.addEventListener('click',function(){trilho.scrollTo({left:alvo(perto()+(+s.getAttribute('data-d'))),behavior:calmo?'auto':'smooth'})})});
     /* computador: a primeira pasta já aparece aberta e o mouse passa o destaque para a pasta apontada */
     pastas.forEach(function(p,i){p.addEventListener('mouseenter',function(){if(comMouse)destaca(i)})});
-    /* as folhas sobem assim que a pasta chega ao meio da tela, ao descer a página */
-    function chegou(){if(visto)return;var r=pastas[0].querySelector('.pasta').getBoundingClientRect();if(r.top+r.height/2<=innerHeight*.6&&r.bottom>0){visto=true;destaca(comMouse?0:perto());removeEventListener('scroll',chegou)}}
+    /* as folhas sobem assim que a pasta aparece inteira na tela, ainda na parte de baixo (celular e computador) */
+    function chegou(){if(visto)return;var r=pastas[0].querySelector('.pasta').getBoundingClientRect();if(r.bottom<=innerHeight&&r.bottom>0){visto=true;destaca(comMouse?0:perto());removeEventListener('scroll',chegou)}}
     addEventListener('scroll',chegou,{passive:true});chegou();
     marca();
   }
 
   /* 3 passos e bônus: um card aceso por vez. O 1º já começa aceso; o seguinte só acende
-     quando o meio dele chega ao meio da tela, que é onde a pessoa está lendo. */
+     quando o meio dele chega a 62% da altura da tela (um pouco abaixo do meio), ao descer a página. */
   function umPorVez(sel){
     var cs=todos(sel);if(!cs.length)return null;var at=-1,t=false;
     function liga(i){if(i===at)return;at=i;cs.forEach(function(c,k){c.classList.toggle('on',k===i)})}
-    function ve(){t=false;var meio=innerHeight/2,i=0;cs.forEach(function(c,k){var r=c.getBoundingClientRect();if(r.top+r.height/2<=meio)i=k});liga(i)}
+    function ve(){t=false;var meio=innerHeight*.62,i=0;cs.forEach(function(c,k){var r=c.getBoundingClientRect();if(r.top+r.height/2<=meio)i=k});liga(i)}
     addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(ve)}},{passive:true});addEventListener('resize',ve);ve();
     return {liga:liga,ve:ve,cs:cs};
   }

@@ -37,8 +37,11 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 @media (min-width:900px){section{padding:96px 0}}
 
 /* entrada suave */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+/* entrada dos blocos: a mesma da /figlogo (sai do desfoque para o nítido, subindo 28px, em .9s) */
+.js .rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.js .rv.in{opacity:1;transform:none;filter:none}
+/* os prints dos depoimentos entram junto com o carrossel, sem desfoque um por um */
+.js .print.rv{opacity:1;transform:none;filter:none;transition:none}
 
 /* ---------- botão de compra (verde, pulsando) ---------- */
 .bt{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:17px 34px;border-radius:999px;background:linear-gradient(180deg,var(--compra-1),var(--compra-2) 55%,var(--compra-3));color:#fff;font-weight:600;font-size:17px;letter-spacing:-.02em;line-height:1.15;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 14px 30px -14px rgba(63,191,24,.8);transition:transform .2s;animation:pulsa 2.6s ease-out infinite}
@@ -339,7 +342,7 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 .wa{position:fixed;right:16px;bottom:16px;z-index:40;width:54px;height:54px;border-radius:50%;background:#25c05f;display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);transition:opacity .25s,visibility .25s}
 @media (max-width:640px){.wa.no-topo{opacity:0;visibility:hidden}}
 
-@media (prefers-reduced-motion:reduce){.js .rv,.fx-pags img,.fx-p,.fx-dentro,.pilha article,.bn{transition:none}.bt,.gar .selo .gira{animation:none}.js .pilha article{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;filter:none}.js .rv,.fx-pags img,.fx-p,.fx-dentro,.pilha article,.bn{transition:none}.bt,.gar .selo .gira{animation:none}.js .pilha article{opacity:1;filter:none}}
 
 /* 3 passos em dobra escura: o card que passa pelo centro da tela acende, os outros apagam */
 #como-funciona.escuro .num{background:#fff;color:#0D0C0E}
@@ -366,3 +369,12 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 @media (min-width:900px){.gar .selo{width:240px;height:240px}}
 @media (prefers-reduced-motion:reduce){.gar .selo .gira{animation:none}}
 @keyframes gira{to{transform:rotate(360deg)}}
+
+/* bônus do grupo: balões brancos (recebidas) e azuis (enviadas) */
+.conversa p{background:#fff;color:#171514;box-shadow:0 0 0 1px rgba(23,21,20,.08),0 10px 20px -14px rgba(5,20,70,.55)}
+.conversa p em{color:var(--azul)}
+.conversa p.r{background:var(--azul);color:#fff;box-shadow:0 10px 20px -14px rgba(5,20,70,.55)}
+.conversa p.r em{color:rgba(255,255,255,.82)}
+.conversa .arq .ic{opacity:.6}
+.bn .im:has(.conversa){aspect-ratio:auto;overflow:visible;padding-bottom:4px}
+@media (min-width:800px){.bn .im:has(.conversa){height:auto;padding:34px}}
