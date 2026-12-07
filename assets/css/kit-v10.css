@@ -101,6 +101,7 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 .fx-p.ab .folhas img.l[data-k="3"]{transform:translate(-50%,-204%) rotate(-2deg)}
 .fx-p.ab .folhas img.x[data-k="0"]{transform:translate(-50%,-172%)}
 .fx-p.ab .folhas img.x[data-k="1"]{transform:translate(-44%,-262%) rotate(4deg)}
+.fx-p.ab .folhas img.x[data-k="2"]{transform:translate(-80%,-236%) rotate(-6deg)}
 .fx-p.ab .folhas img.m[data-k="0"]{transform:translate(-50%,-92%)}
 .fx-p.ab .folhas img.m[data-k="1"]{transform:translate(-62%,-128%) rotate(-6deg)}
 .fx-p.ab .folhas img.q[data-k="1"]{transform:translate(-6%,-188%) rotate(7deg)}
