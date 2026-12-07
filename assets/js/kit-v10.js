@@ -33,14 +33,19 @@
     addEventListener('scroll',chegou,{passive:true});chegou();
     /* avança sozinho de pasta em pasta, só para mostrar que dá para passar; para quando a pessoa toca, arrasta ou põe o mouse */
     if(!calmo){
-      var toca=function(){pausa=Date.now()+9000};
+      var toca=function(){pausa=Date.now()+5000};
       ['touchstart','pointerdown','wheel'].forEach(function(e){trilho.addEventListener(e,toca,{passive:true})});
       var naTela=false;if(temIO)new IntersectionObserver(function(e){naTela=e[0].isIntersecting},{threshold:.5}).observe(trilho);else naTela=true;
-      setInterval(function(){
+      /* a 1ª troca vem rápido (1,2 s depois de a dobra aparecer), para a pessoa perceber de cara; depois a cada 3,5 s */
+      var andou=false,relogio=null;
+      function passo(){
+        relogio=setTimeout(passo,3500);
         if(!naTela||!visto||sobre||Date.now()<pausa||d.hidden)return;
         var i=perto(),fim=trilho.scrollLeft>=trilho.scrollWidth-trilho.clientWidth-4,prox=(fim||i>=pastas.length-1)?0:i+1;
         trilho.scrollTo({left:alvo(prox),behavior:'smooth'});
-      },3500);
+      }
+      function liga(){if(andou||!visto)return;andou=true;relogio=setTimeout(passo,1200)}
+      addEventListener('scroll',liga,{passive:true});liga();
       fx.addEventListener('mouseenter',function(){if(comMouse)sobre=true});
     }
   }
