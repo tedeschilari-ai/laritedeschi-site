@@ -53,12 +53,23 @@
   var capa=d.querySelector('.doc .capa'),cores=todos('.doc .cores i');
   if(capa&&cores.length&&!calmo){var ci=0;setInterval(function(){if(!capa.closest('article').classList.contains('on'))return;ci=(ci+1)%cores.length;capa.style.background=cores[ci].style.background;cores.forEach(function(c,k){c.classList.toggle('at',k===ci)})},1800)}
 
-  /* depoimentos: bolinhas do carrossel no celular */
-  var car=d.querySelector('.depos'),dots=d.querySelector('.dots');
-  if(car&&dots){
-    var ps=[].slice.call(car.children);ps.forEach(function(){dots.appendChild(d.createElement('i'))});var ds=[].slice.call(dots.children);
-    var marca=function(){var c=car.scrollLeft+car.clientWidth/2,b=0,m=1e9;ps.forEach(function(p,i){var x=Math.abs(p.offsetLeft+p.offsetWidth/2-car.offsetLeft-c);if(x<m){m=x;b=i}});ds.forEach(function(e,i){e.classList.toggle('on',i===b)})};
-    car.addEventListener('scroll',function(){requestAnimationFrame(marca)},{passive:true});marca();
+  /* depoimentos: carrossel para o lado, com setas, bolinhas e arrastar com o mouse */
+  var car=d.querySelector('.depos'),dpd=d.querySelector('.dp-dots'),dps=todos('.dp-ctrl button');
+  if(car&&dpd){
+    var ps=[].slice.call(car.children),bol=ps.map(function(){return dpd.appendChild(d.createElement('i'))}),dt=false;
+    function pos(i){var p=ps[Math.max(0,Math.min(ps.length-1,i))];return largo.matches?p.offsetLeft-car.offsetLeft-6:p.offsetLeft-car.offsetLeft-(car.clientWidth-p.offsetWidth)/2}
+    function qual(){var b=0,m=1e9;ps.forEach(function(p,i){var x=Math.abs(pos(i)-car.scrollLeft);if(x<m){m=x;b=i}});return b}
+    function mdp(){dt=false;var b=qual(),fim=car.scrollLeft>=car.scrollWidth-car.clientWidth-4;if(fim&&largo.matches)b=ps.length-1;
+      bol.forEach(function(e,i){e.classList.toggle('on',i===b)});
+      if(dps[0])dps[0].disabled=car.scrollLeft<4;if(dps[1])dps[1].disabled=fim||(!largo.matches&&b===ps.length-1)}
+    car.addEventListener('scroll',function(){if(!dt){dt=true;requestAnimationFrame(mdp)}},{passive:true});
+    dps.forEach(function(s){s.addEventListener('click',function(){car.scrollTo({left:pos(qual()+(+s.getAttribute('data-d'))),behavior:calmo?'auto':'smooth'})})});
+    /* computador: segurar e arrastar com o mouse */
+    var seg=null;
+    car.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;seg={x:e.clientX,l:car.scrollLeft};car.classList.add('pega')});
+    addEventListener('pointermove',function(e){if(seg)car.scrollLeft=seg.l-(e.clientX-seg.x)});
+    addEventListener('pointerup',function(){if(seg){seg=null;car.classList.remove('pega')}});
+    mdp();
   }
 
   /* WhatsApp: no celular só aparece depois da primeira tela */

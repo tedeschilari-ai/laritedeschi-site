@@ -214,7 +214,9 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 .dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
 .dots i{width:6px;height:6px;border-radius:99px;background:rgba(23,21,20,.16);transition:width .3s,background .3s}
 .dots i.on{width:20px;background:var(--txt)}
-@media (min-width:900px){.depos{display:block;columns:3;column-gap:18px;overflow:visible;margin:48px auto 0;padding:0;max-width:1040px}.print{break-inside:avoid;margin-bottom:18px}.dots{display:none}}
+/* depoimentos: carrossel para o lado também no computador, com as mesmas setas e bolinhas das pastas */
+.depos{cursor:grab}.depos.pega{cursor:grabbing;scroll-snap-type:none}.depos img{-webkit-user-drag:none;user-select:none}
+@media (min-width:900px){.depos{max-width:1120px;margin:48px auto 0;padding:0 6px 6px;gap:18px;scroll-snap-type:x proximity}.print{flex:0 0 340px;scroll-snap-align:start}}
 
 /* ---------- Lari ---------- */
 .retrato{position:relative;width:min(300px,78%);margin:0 auto}
@@ -350,3 +352,7 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 
 @media (min-width:900px){#bonus{padding:110px 0}}
 @media (prefers-reduced-motion:reduce){.bn.on .tag{animation:none}}
+
+/* garantia: escudo do Kit em cima do "7 dias" */
+.gar .escudo{display:block;width:84px;height:84px;margin:0 auto 14px;filter:drop-shadow(0 16px 26px rgba(43,112,249,.45))}
+@media (min-width:900px){.gar .escudo{width:104px;height:104px}}
