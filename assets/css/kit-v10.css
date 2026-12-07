@@ -364,3 +364,4 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 .gar h2{font-size:clamp(28px,3.4vw,42px)}
 @media (min-width:900px){.gar .selo{width:240px;height:240px}}
 @media (prefers-reduced-motion:reduce){.gar .selo .gira{animation:none}}
+@keyframes gira{to{transform:rotate(360deg)}}
