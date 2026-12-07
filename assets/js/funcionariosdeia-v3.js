@@ -242,12 +242,14 @@
 (function(){
   var sel='.v3 h1,.v3 h2,.v3 .x-fecho,.v3 .apoio,.v3 .x-sub,.v3 .x-painel p';
   function eq(el){
-    el.style.maxWidth='';var cs=getComputedStyle(el);if(cs.display==='none')return;
+    el.style.maxWidth='';el.style.marginLeft='';el.style.marginRight='';var cs=getComputedStyle(el);if(cs.display==='none')return;
     var h=el.offsetHeight,max=el.offsetWidth,lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.2;
     if(!h||h<lh*1.6)return;
     var lo=max*0.5,hi=max;
     for(var i=0;i<12;i++){var mid=(lo+hi)/2;el.style.maxWidth=mid+'px';if(el.offsetHeight>h)lo=mid;else hi=mid}
     el.style.maxWidth=Math.ceil(hi+1)+'px';
+    /* texto centralizado: a caixa mais estreita também fica no meio */
+    if(cs.textAlign==='center'){el.style.marginLeft='auto';el.style.marginRight='auto'}
   }
   function todos(){[].forEach.call(document.querySelectorAll(sel),eq)}
   var t;function depois(){clearTimeout(t);t=setTimeout(todos,150)}
@@ -268,18 +270,23 @@
 })();
 
 /* VSL (variação /v): tenta carregar o vídeo; enquanto o arquivo não existe, fica o espaço reservado.
-   Começa no mudo; o botão (ou um toque no vídeo) liga o som e volta pro início. */
+   Tenta começar com som; se o navegador bloquear, começa no mudo e o botão (ou um toque no vídeo) liga o som e volta pro início. */
 (function(){
   var box=document.getElementById('vsl');if(!box)return;
   var src=box.getAttribute('data-src'),poster=box.getAttribute('data-poster');if(!src)return;
   var v=document.createElement('video');
-  v.muted=true;v.defaultMuted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';
+  v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
   if(poster)v.poster=poster;
   v.addEventListener('loadeddata',function(){box.classList.add('tem-video')});
   v.addEventListener('error',function(){if(v.parentNode)v.parentNode.removeChild(v)});
   v.src=src;box.insertBefore(v,box.firstChild);
-  var p=v.play();if(p&&p.catch)p.catch(function(){});
   var b=box.querySelector('.vsl-som'),ligado=false;
+  /* primeiro tenta começar já com som; se o navegador não deixar, começa no mudo com o botão */
+  function mudo(){if(ligado)return;v.muted=true;v.setAttribute('muted','');var q=v.play();if(q&&q.catch)q.catch(function(){})}
+  function comSom(){ligado=true;v.controls=true;if(b)b.classList.add('off')}
+  v.muted=false;v.volume=1;
+  var p;try{p=v.play()}catch(e){}
+  if(p&&p.then)p.then(function(){if(!v.muted)comSom()},mudo);else mudo();
   function liga(){if(ligado)return;ligado=true;v.muted=false;v.volume=1;try{v.currentTime=0}catch(e){}var q=v.play();if(q&&q.catch)q.catch(function(){});v.controls=true;if(b)b.classList.add('off')}
   if(b)b.addEventListener('click',liga);
   v.addEventListener('click',function(e){if(!ligado){e.preventDefault();liga()}});
