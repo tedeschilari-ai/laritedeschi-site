@@ -31,22 +31,29 @@
     /* as folhas sobem assim que a pasta aparece inteira na tela, ainda na parte de baixo */
     function chegou(){if(visto)return;var r=pastas[0].querySelector('.pasta').getBoundingClientRect();if(r.bottom<=innerHeight&&r.bottom>0){visto=true;destaca(perto());removeEventListener('scroll',chegou)}}
     addEventListener('scroll',chegou,{passive:true});chegou();
-    /* avança sozinho de pasta em pasta, só para mostrar que dá para passar; para quando a pessoa toca, arrasta ou põe o mouse */
-    if(!calmo){
-      var toca=function(){pausa=Date.now()+5000};
+    /* celular: avança sozinho de pasta em pasta, só para mostrar que dá para passar. Começa logo (0,5 s depois
+       de a pasta aparecer) e troca a cada 2,5 s; para quando a pessoa toca ou arrasta e volta 5 s depois.
+       Computador (tela larga ou mouse): não avança sozinho; as folhas sobem ao passar o mouse. */
+    if(!calmo&&!largo.matches&&!comMouse){
+      var toca=function(){pausa=Date.now()+5000;anim=0};
       ['touchstart','pointerdown','wheel'].forEach(function(e){trilho.addEventListener(e,toca,{passive:true})});
       var naTela=false;if(temIO)new IntersectionObserver(function(e){naTela=e[0].isIntersecting},{threshold:.5}).observe(trilho);else naTela=true;
-      /* a 1ª troca vem rápido (1,2 s depois de a dobra aparecer), para a pessoa perceber de cara; depois a cada 3,5 s */
-      var andou=false,relogio=null;
-      function passo(){
-        relogio=setTimeout(passo,3500);
-        if(!naTela||!visto||sobre||Date.now()<pausa||d.hidden)return;
-        var i=perto(),fim=trilho.scrollLeft>=trilho.scrollWidth-trilho.clientWidth-4,prox=(fim||i>=pastas.length-1)?0:i+1;
-        trilho.scrollTo({left:alvo(prox),behavior:'smooth'});
+      /* troca curta (0,38 s), feita aqui para não depender do tempo da rolagem suave do navegador */
+      var anim=0;
+      function desliza(ate){
+        var de=trilho.scrollLeft,t0=performance.now(),id=++anim;trilho.style.scrollSnapType='none';
+        (function q(t){if(id!==anim){trilho.style.scrollSnapType='';return}
+          var k=Math.min(1,(t-t0)/380),e=1-Math.pow(1-k,3);trilho.scrollLeft=de+(ate-de)*e;
+          if(k<1)requestAnimationFrame(q);else{trilho.style.scrollSnapType='';anim=0}})(t0);
       }
-      function liga(){if(andou||!visto)return;andou=true;relogio=setTimeout(passo,1200)}
+      var andou=false;
+      function passo(){
+        setTimeout(passo,2500);
+        if(!naTela||!visto||Date.now()<pausa||d.hidden)return;
+        var i=perto(),prox=i>=pastas.length-1?0:i+1;desliza(alvo(prox));
+      }
+      function liga(){if(andou||!visto)return;andou=true;setTimeout(passo,500)}
       addEventListener('scroll',liga,{passive:true});liga();
-      fx.addEventListener('mouseenter',function(){if(comMouse)sobre=true});
     }
   }
 
