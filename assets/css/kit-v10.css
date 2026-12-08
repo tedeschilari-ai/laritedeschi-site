@@ -408,3 +408,11 @@ h2{font-size:clamp(27px,3.5vw,44px);max-width:17em;margin:0 auto;text-align:cent
 .bn .tx p,.bn.on .tx p{color:rgba(23,21,20,.66)}
 .bn .tag,.bn.on .tag{background:var(--azul);color:#fff;animation:none}
 @media (prefers-reduced-motion:reduce){.js .print.rv{opacity:1;transform:none;filter:none;transition:none}}
+
+/* pastas no computador: setas dos lados (criadas pelo script só em tela larga ou com mouse) */
+.fx-seta{position:absolute;top:calc(50% + 40px);z-index:8;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--azul);box-shadow:0 0 0 1px rgba(23,21,20,.08),0 14px 28px -12px rgba(23,21,20,.45);transition:opacity .25s,transform .2s,visibility .25s}
+.fx-seta.esq{left:-14px}.fx-seta.dir{right:-14px}
+.fx-seta svg{width:22px;height:22px}
+.fx-seta:hover{transform:scale(1.07)}
+.fx-seta.some{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:1180px){.fx-seta.esq{left:4px}.fx-seta.dir{right:4px}}

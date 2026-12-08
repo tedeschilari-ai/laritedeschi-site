@@ -31,6 +31,17 @@
     /* as folhas sobem assim que a pasta aparece inteira na tela, ainda na parte de baixo */
     function chegou(){if(visto)return;var r=pastas[0].querySelector('.pasta').getBoundingClientRect();if(r.bottom<=innerHeight&&r.bottom>0){visto=true;destaca(perto());removeEventListener('scroll',chegou)}}
     addEventListener('scroll',chegou,{passive:true});chegou();
+    /* computador (tela larga ou mouse): setas dos lados para passar as pastas, uma por clique.
+       A da esquerda some no início e a da direita no fim. No celular não há setas. */
+    if(largo.matches||comMouse){
+      var st=[-1,1].map(function(dir){
+        var b=d.createElement('button');b.type='button';b.className='fx-seta '+(dir<0?'esq':'dir');b.setAttribute('aria-label',dir<0?'Pastas anteriores':'Próximas pastas');
+        b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(dir<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.addEventListener('click',function(){var i=Math.max(0,Math.min(pastas.length-1,perto()+dir));trilho.scrollTo({left:alvo(i),behavior:calmo?'auto':'smooth'})});
+        fx.appendChild(b);return b});
+      var ts=false,veSetas=function(){ts=false;var max=trilho.scrollWidth-trilho.clientWidth;st[0].classList.toggle('some',trilho.scrollLeft<8);st[1].classList.toggle('some',max<8||trilho.scrollLeft>=max-8)};
+      trilho.addEventListener('scroll',function(){if(!ts){ts=true;requestAnimationFrame(veSetas)}},{passive:true});addEventListener('resize',veSetas);veSetas();
+    }
     /* celular: avança sozinho de pasta em pasta, só para mostrar que dá para passar. Começa logo (0,5 s depois
        de a pasta aparecer) e troca a cada 2,5 s; para quando a pessoa toca ou arrasta e volta 5 s depois.
        Computador (tela larga ou mouse): não avança sozinho; as folhas sobem ao passar o mouse. */
