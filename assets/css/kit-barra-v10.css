@@ -1,0 +1,20 @@
+/* Kit · versão B do teste (/kitdesignstudio/2b/): barra fixa de compra só no celular.
+   Só o botão verde da página, sem caixa nem fundo atrás (combinado em 05/12).
+   Aparece quando nenhum outro botão de compra está na tela (kit-teste.js). */
+.barra-compra{display:none}
+@media (max-width:768px){
+  .barra-compra{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;pointer-events:none;
+    padding:0 max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    transform:translateY(130%);visibility:hidden;transition:transform .3s ease,visibility .3s
+  }
+  .barra-compra.on{transform:none;visibility:visible}
+  .barra-compra .bt{pointer-events:auto;display:flex;width:100%;max-width:400px;margin:0 auto;min-height:56px;padding:15px 20px;font-size:17px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 14px 30px -10px rgba(0,0,0,.45)}
+  .barra-compra .bt b{font-weight:700}
+  /* espaço para a barra não cobrir o fim da página */
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  /* WhatsApp sobe quando a barra está na tela */
+  .wa{transition:opacity .25s,visibility .25s,bottom .3s ease}
+  body.com-barra .wa{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){.barra-compra,.wa{transition:none}}
