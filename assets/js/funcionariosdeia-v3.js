@@ -283,11 +283,22 @@
   var b=box.querySelector('.vsl-som'),ligado=false;
   /* primeiro tenta começar já com som; se o navegador não deixar, começa no mudo com o botão */
   function mudo(){if(ligado)return;v.muted=true;v.setAttribute('muted','');var q=v.play();if(q&&q.catch)q.catch(function(){})}
-  function comSom(){ligado=true;v.controls=true;if(b)b.classList.add('off')}
+  function comSom(){ligado=true;v.controls=true;if(b)b.classList.add('off');solta()}
   v.muted=false;v.volume=1;
   var p;try{p=v.play()}catch(e){}
   if(p&&p.then)p.then(function(){if(!v.muted)comSom()},mudo);else mudo();
-  function liga(){if(ligado)return;ligado=true;v.muted=false;v.volume=1;try{v.currentTime=0}catch(e){}var q=v.play();if(q&&q.catch)q.catch(function(){});v.controls=true;if(b)b.classList.add('off')}
+  function visivel(){var r=v.getBoundingClientRect();return r.bottom>0&&r.top<(window.innerHeight||document.documentElement.clientHeight)}
+  /* liga o som; se o vídeo está na tela, volta pro início. Se o navegador recusar, continua no mudo e tenta no próximo toque */
+  function liga(){if(ligado)return;ligado=true;var ini=visivel();v.muted=false;v.volume=1;if(ini){try{v.currentTime=0}catch(e){}}
+    var q=v.play();
+    if(q&&q.then)q.then(function(){v.controls=true;if(b)b.classList.add('off');solta()},function(){ligado=false;mudo()});
+    else{v.controls=true;if(b)b.classList.add('off');solta()}}
   if(b)b.addEventListener('click',liga);
   v.addEventListener('click',function(e){if(!ligado){e.preventDefault();liga()}});
+  /* primeiro toque, clique ou tecla em QUALQUER lugar da página liga o som (o navegador só libera o som com um toque; rolar a tela não conta) */
+  var evs=['pointerdown','pointerup','touchend','mousedown','click','keydown'];
+  /* só tenta quando o navegador já liberou (evita o vídeo voltar pro início a cada rolagem) */
+  function qualquer(){if(ligado)return;var u=navigator.userActivation;if(u&&!u.isActive)return;liga()}
+  function solta(){evs.forEach(function(n){document.removeEventListener(n,qualquer,true)})}
+  evs.forEach(function(n){document.addEventListener(n,qualquer,{capture:true,passive:true})});
 })();
