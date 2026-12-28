@@ -1,0 +1,101 @@
+/* Kit Design Studio · versão curta (/kitdesignstudio/5/). Carrega depois do kit-v10.css e só muda o que é desta versão. */
+p,li,summary,b,small{text-wrap:balance}
+section{padding:44px 0}
+.escuro{padding:48px 0}
+.topo{padding-bottom:0}
+.cta{margin-top:22px}
+
+/* 2. depoimentos: 3 prints, um embaixo do outro */
+#depoimentos{padding-top:26px;padding-bottom:32px}
+#depoimentos .cta{margin-top:18px}
+.depos{max-width:312px;gap:8px;margin-top:16px}
+.print{border-radius:16px}
+
+/* 3. preço e garantia no mesmo cartão */
+.oferta{margin-top:16px;gap:16px}
+.vem{padding:0;background:none;box-shadow:none}
+.vem .mock{max-width:290px;margin:0 auto 14px;padding:7% 0 2%}
+.resumo{display:grid;gap:7px;width:max-content;max-width:100%;margin:0 auto;font-size:15.5px;line-height:1.3}
+.resumo li{display:flex;align-items:center;gap:10px}
+.resumo .ic{width:17px;height:17px;color:var(--verde)}
+.preco{padding:20px 16px 18px}
+.preco .de{margin-top:0;font-size:17px}
+.preco .de s{font-size:30px;font-weight:600;letter-spacing:-.04em;margin:0 3px}
+.preco .val{margin-top:2px;font-size:80px}
+.preco .parc{margin-top:2px;font-size:15px}
+.preco .bt{margin-top:14px}
+.gar5{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px;border-radius:18px;background:var(--azul);color:#fff;text-align:left;animation:luz 2.6s ease-out infinite}
+.gar5 .selo5{flex:none;width:62px;height:62px}
+.gar5 h3{font-size:18px;line-height:1.15}
+.gar5 p{margin-top:4px;font-size:14.5px;line-height:1.3;color:rgba(255,255,255,.88)}
+@keyframes luz{0%{box-shadow:0 0 0 0 rgba(43,112,249,.42)}70%,100%{box-shadow:0 0 0 10px rgba(43,112,249,0)}}
+
+/* 4. dúvidas */
+#faq{padding-bottom:20px}
+#faq .lado{gap:18px}
+.faq details{padding:15px 18px}
+.zap{margin-top:16px;text-align:center;font-size:15px;color:var(--muted)}
+.zap a{color:var(--txt);font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* 5. pastas */
+#fichario{padding-top:32px}
+#fichario .apoio{margin-top:12px}
+
+/* 6. situações, em dobra escura */
+.avisos{margin-top:24px}
+.avisos li{text-wrap:pretty}
+.escuro .fecho{margin-top:26px;font-size:19px;color:var(--muted);font-weight:400}
+.escuro .fecho b{display:block;color:#fff}
+
+/* 7. três passos em uma linha */
+.passos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:860px;margin:26px auto 0;text-align:center}
+.passos::before{content:"";position:absolute;left:16.6%;right:16.6%;top:19px;height:2px;background:var(--line-2)}
+.passos li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.passos .num{width:40px;height:40px;font-size:17px;background:var(--azul);box-shadow:0 0 0 6px var(--bg)}
+.passos b{font-size:15px;font-weight:500;line-height:1.25;letter-spacing:-.015em}
+
+/* 8. bônus em lista, com miniatura do material */
+#bonus{padding:48px 0}
+.blista{max-width:640px;margin:24px auto 0;padding:4px 16px;border-radius:24px;background:#fff;color:#171514;box-shadow:0 0 0 6px rgba(255,255,255,.2),0 34px 70px -34px rgba(5,20,70,.75)}
+.blista li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid rgba(23,21,20,.09)}
+.blista li:first-child{border-top:0}
+.mini{flex:none;display:grid;place-items:center;width:92px;height:76px;padding:6px;border-radius:14px;background:#F4F2F4}
+.mini img,.mini svg{width:100%;height:100%;object-fit:contain}
+.mini svg{width:62px}
+.blista h3{font-size:17px;line-height:1.18;letter-spacing:-.025em}
+.blista p{margin-top:4px;font-size:14.5px;line-height:1.35;color:rgba(23,21,20,.66)}
+
+/* 9. Lari e botão final */
+.sobre{gap:22px}
+.retrato{width:min(210px,60%)}
+.sobre p{margin-top:12px;font-size:15.5px;text-wrap:pretty}
+.sobre .cta{margin-top:24px}
+
+@media (min-width:900px){
+  section{padding:72px 0}
+  .escuro,#bonus{padding:80px 0}
+  #depoimentos{padding-top:48px;padding-bottom:64px}
+  .depos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1040px;align-items:start;margin-top:36px}
+  .print{margin:0}
+  .oferta{grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-top:32px}
+  .vem .mock{max-width:480px;margin-bottom:28px}
+  .resumo{font-size:18px;gap:12px}
+  .preco{padding:30px 28px 26px}
+  #faq{padding-bottom:40px}
+  .avisos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+  .avisos li,.avisos li:nth-child(n){grid-column:auto;rotate:none;translate:none}
+  .passos{margin-top:40px}
+  .passos b{font-size:19px;max-width:11em}
+  .blista{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;max-width:980px;padding:10px 32px;margin-top:36px}
+  .blista li{padding:20px 0}
+  .blista li:nth-child(2){border-top:0}
+  .mini{width:120px;height:96px}
+  .blista h3{font-size:19px}.blista p{font-size:15.5px}
+  .retrato{width:300px}
+  .sobre p{font-size:17px}
+  #depoimentos .cta{margin-top:32px}
+  .sobre .cta{align-items:flex-start}
+  .sobre .cta .bt{width:auto}
+  .sobre .cta .seg{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.gar5{animation:none}}
