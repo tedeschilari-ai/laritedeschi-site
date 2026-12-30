@@ -36,3 +36,13 @@
 # Equipe de IA: endereço novo (04/12). 302 enquanto o nome do endereço não estiver fechado de vez.
 /funcionariosdeia              /equipedeia/                              302
 /funcionariosdeia/             /equipedeia/                              302
+
+# Links antigos das descrições do YouTube (30/12)
+/links-youtube                 /                                         301
+/links-youtube/                /                                         301
+/figmapostpro                  /figpost/                                 301
+/figmapostpro/                 /figpost/                                 301
+/figmalogoclass                /figlogo/                                 301
+/figmalogoclass/               /figlogo/                                 301
+/desafio-7d                    /figlogo/                                 302
+/desafio-7d/                   /figlogo/                                 302
